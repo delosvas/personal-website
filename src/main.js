@@ -48,7 +48,6 @@ const STOPS = [
 
 const sections = [...document.querySelectorAll('main > section')];
 const canvas = document.querySelector('canvas');
-const pauseButton = document.querySelector('.pause');
 const letters = [...document.querySelectorAll('h1 i')];
 
 async function bin(name) {
@@ -150,16 +149,7 @@ async function start() {
   });
   root.addEventListener('pointerleave', () => pointer.set(0, 0, 0));
 
-  let paused = reduced.matches;
-  const showPause = () => {
-    pauseButton.textContent = paused ? 'Play motion' : 'Pause motion';
-  };
-  pauseButton.hidden = false;
-  pauseButton.addEventListener('click', () => {
-    paused = !paused;
-    showPause();
-  });
-  showPause();
+  const paused = reduced.matches;
 
   const mixList = (a, b, t) => a.map((v, k) => lerp(v, b[k], t));
   const css = (c) => `rgb(${c.map((v) => Math.round(v * 255)).join(' ')})`;
