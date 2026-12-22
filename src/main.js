@@ -2,6 +2,7 @@ import '@fontsource-variable/anybody/wdth.css';
 import '@fontsource-variable/familjen-grotesk/wght.css';
 import './style.css';
 import * as THREE from 'three';
+import { stretch } from './name.js';
 import * as shapes from './shapes.js';
 import { gridFragment, gridVertex, pointsFragment, pointsVertex } from './shaders.js';
 
@@ -265,12 +266,11 @@ async function start() {
       put(el, at, onGlobe * smoothstep(facing, 0.05, 0.3));
     }
 
-    // Each heartbeat runs through the letters of the name and widens them as it passes.
-    if (i === 0 && y < vh) {
-      letters.forEach((el, k) => {
-        const d = k - since * 26;
-        const swell = reduced.matches ? 0 : Math.exp((-d * d) / 5) * 62;
-        el.style.fontStretch = `${(88 + swell).toFixed(1)}%`;
+    if (i === 0 && y < vh && !reduced.matches) {
+      stretch(time, letters.length).forEach((wider, k) => {
+        letters[k].style.fontStretch = `${(88 + wider).toFixed(1)}%`;
+        // Stretched letters get thinner, like something elastic.
+        letters[k].style.fontWeight = Math.round(800 - wider * 3);
       });
     }
 

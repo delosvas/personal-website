@@ -17,6 +17,7 @@ npm run build    # static files in dist/
 | `more/index.html` | All the text of the 3D page at `/more/` |
 | `src/main.js` | `STOPS` lists the shape, colours and camera of each section, in page order |
 | `src/shapes.js` | Where every point goes |
+| `src/name.js` | How the letters of the name stretch |
 | `src/shaders.js` | How points move, glow and turn into ink |
 | `scripts/build_data.py` | Rebuilds `public/*.bin` from the sources below |
 
