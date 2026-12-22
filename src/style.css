@@ -34,18 +34,18 @@ p { text-wrap: pretty; }
 p + p { margin-top: 1rem; }
 
 .hero { padding: 4.2rem var(--edge) 0; }
-.live .hero { height: 190vh; }
+.live .hero { height: 160vh; }
 .hero p { max-width: 56ch; text-wrap: balance; margin-top: 1rem; font-size: 1.15em; line-height: 1.35; }
 
 .stop { padding: 0 var(--edge); }
 .panel { max-width: 35rem; }
 .stop:not(.live *), .contact:not(.live *) { padding-block: 4rem; }
 
-.live .stop { height: 230vh; margin-top: 75vh; }
+.live .stop { height: 195vh; margin-top: 58vh; }
 .live .panel { position: sticky; top: 0; min-height: 100svh; width: 38vw; display: flex; flex-direction: column; justify-content: center; }
 .live .stop.free { height: auto; }
 .live .stop.free .panel { position: static; width: 44vw; padding-block: 6rem; }
-.live .contact { margin-top: 75vh; }
+.live .contact { margin-top: 58vh; }
 
 dt { font-size: 1.25em; font-weight: 650; }
 dd + dt { margin-top: 1.1rem; }
