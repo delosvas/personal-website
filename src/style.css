@@ -43,6 +43,11 @@ p + p { margin-top: 1rem; }
 
 .live .stop { height: 195vh; margin-top: 58vh; }
 .live .panel { position: sticky; top: 0; min-height: 100svh; width: 38vw; display: flex; flex-direction: column; justify-content: center; }
+.live .brief { height: 150vh; }
+/* Both sections show the same loop, so the second text follows the first closely. */
+.live .snug { height: 155vh; }
+.live .snug + .snug { height: 120vh; margin-top: 40vh; }
+.live .snug .panel { top: 20svh; min-height: 60svh; }
 .live .stop.free { height: auto; }
 .live .stop.free .panel { position: static; width: 44vw; padding-block: 6rem; }
 .live .contact { margin-top: 58vh; }
@@ -70,6 +75,7 @@ footer { margin-top: auto; max-width: 60rem; font-size: 0.85rem; }
   h1 span { display: block; }
   .live .panel, .live .stop.free .panel { width: auto; }
   .live .panel { justify-content: flex-end; padding-bottom: 4rem; }
+  .live .snug .panel { top: 40svh; }
   .live .stop.free .panel { padding-top: 55vh; }
   footer { padding-top: 2rem; }
 }
